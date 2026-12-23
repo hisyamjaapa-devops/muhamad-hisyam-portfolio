@@ -158,7 +158,8 @@
       border:1px solid var(--line);border-radius:26px;padding:28px;background:rgba(255,255,255,.024);
       display:flex;flex-direction:column;min-height:385px;transition:.25s ease;position:relative;overflow:hidden;
     }
-    .project-wide{grid-column:1/-1;min-height:auto}
+    .project-wide{grid-column:1/-1}
+    .project-wide,.project-short{min-height:auto}
     .project:hover{transform:translateY(-4px);border-color:rgba(100,232,255,.26);box-shadow:0 24px 50px rgba(0,0,0,.20)}
     .project-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
     .project-type{color:var(--accent-2);font-size:.75rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
@@ -182,13 +183,14 @@
     .role-date{color:var(--muted);font-size:.86rem;font-weight:750;padding-top:7px}
     .role h3{margin:0;font-size:1.17rem}
     .role .company{color:var(--accent-2);font-weight:750;font-size:.88rem;margin:3px 0 8px}
-    .role p{color:var(--muted);margin:0;font-size:.93rem}
+    .role ul{color:var(--muted);margin:0;padding-left:18px;font-size:.93rem}
+    .role li{margin-bottom:5px}
     .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
     .skill-card{border:1px solid var(--line);border-radius:22px;padding:26px;background:rgba(255,255,255,.022)}
     .skill-card h3{margin:0 0 16px;font-size:1.16rem}
     .skill-list{display:flex;flex-wrap:wrap;gap:9px}
     .skill-list span{background:#0b1720;border:1px solid rgba(255,255,255,.09);padding:8px 11px;border-radius:10px;font-size:.83rem;color:#d6e0e8}
-    .certs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+    .certs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
     .cert{border:1px solid var(--line);border-radius:18px;padding:20px;background:linear-gradient(145deg,rgba(201,255,57,.06),rgba(100,232,255,.025))}
     .cert small{color:var(--accent);font-weight:900;text-transform:uppercase;letter-spacing:.1em}
     .cert strong{display:block;margin-top:9px}
@@ -247,7 +249,7 @@
       .nav-wrap,.hero-actions,.menu-btn,details,.noise{display:none!important}
       body{background:#fff;color:#111}
       .project,.stat,.skill-card,.cert,.contact-card{break-inside:avoid;background:#fff;color:#111;border-color:#ccc}
-      .hero-copy,.section-intro,.project p,.role p,.stat span,.cap p,.contact-card p,.role-date{color:#444}
+      .hero-copy,.section-intro,.project p,.role ul,.stat span,.cap p,.contact-card p,.role-date{color:#444}
       .accent,.kicker,.project-type,.cert small{color:#355d00}
     }
   </style>
@@ -318,7 +320,7 @@
       <div class="wrap stats-grid">
         <article class="stat reveal"><small>Infrastructure</small><b>21 → 3</b><span>Standalone servers consolidated into a 3-node HCI platform.</span></article>
         <article class="stat reveal"><small>Footprint</small><b>≈85%</b><span>Reduction in physical infrastructure footprint from the consolidation project.</span></article>
-        <article class="stat reveal"><small>Virtualization</small><b>7 → 18</b><span>VM capacity expanded as the environment moved deeper into virtualization.</span></article>
+        <article class="stat reveal"><small>Virtualization</small><b>7 → 18</b><span>VMs (+157%) through consolidation and improved resource utilization.</span></article>
         <article class="stat reveal"><small>Experience</small><b>7+ yrs</b><span>Hands-on support across infrastructure, operations, monitoring, backup and users.</span></article>
       </div>
     </section>
@@ -421,7 +423,7 @@
             <div class="tags"><span class="tag">GitHub Actions</span><span class="tag">Docker</span><span class="tag">Terraform</span><span class="tag">Ansible</span><span class="tag">AWS</span></div>
           </article>
 
-          <article class="project project-wide reveal">
+          <article class="project project-short reveal">
             <div class="project-top">
               <span class="project-type">Power Resilience</span>
               <div class="metric">20 → 30<small>kVA UPS capacity</small></div>
@@ -429,6 +431,26 @@
             <h3>UPS Capacity Upgrade</h3>
             <p>Upgraded UPS capacity from 20kVA to 30kVA and reduced operating load from about 87.5% to 30%, improving power stability and headroom.</p>
             <div class="tags"><span class="tag">UPS</span><span class="tag">Server Room</span><span class="tag">Capacity</span></div>
+          </article>
+
+          <article class="project project-short reveal">
+            <div class="project-top">
+              <span class="project-type">Performance &amp; Assets</span>
+              <div class="metric">VM → PM<small>workload migration</small></div>
+            </div>
+            <h3>Server Refurbishment &amp; Storage Upgrades</h3>
+            <p>Delivered server refurbishment, storage upgrades and VM-to-physical migration activities to improve performance, reliability and asset utilization.</p>
+            <div class="tags"><span class="tag">Servers</span><span class="tag">Storage</span><span class="tag">Migration</span></div>
+          </article>
+
+          <article class="project project-wide reveal">
+            <div class="project-top">
+              <span class="project-type">Site Systems</span>
+              <div class="metric">CCTV / NVR<small>storage + door access</small></div>
+            </div>
+            <h3>CCTV/NVR &amp; Door Access Support</h3>
+            <p>Supported CCTV/NVR storage operations and door access troubleshooting and coordination in a manufacturing environment.</p>
+            <div class="tags"><span class="tag">CCTV / NVR</span><span class="tag">Door Access</span><span class="tag">Manufacturing</span></div>
           </article>
         </div>
       </div>
@@ -444,23 +466,54 @@
         <div class="timeline">
           <article class="role reveal">
             <div class="role-dot">01</div><div class="role-date">Dec 2023 — Present</div>
-            <div class="role-body"><h3>IT Engineer</h3><div class="company">Kaifa Technology Sdn Bhd • Senai, Johor</div><p>Support enterprise IT operations across Windows/Linux servers, endpoints, storage, backup, monitoring and production systems. Troubleshoot infrastructure incidents and coordinate with users, application owners, network teams, HQ and vendors.</p></div>
+            <div class="role-body"><h3>IT Engineer</h3><div class="company">Kaifa Technology Sdn Bhd • Senai, Johor</div>
+              <ul>
+                <li>Support enterprise IT operations across Windows/Linux servers, endpoints, network dependencies, storage, backup, monitoring and production systems.</li>
+                <li>Troubleshoot Windows, hardware, software, connectivity and infrastructure incidents; coordinate escalation with users, application owners, DBA, network teams, global HQ and vendors.</li>
+                <li>Administer and monitor Windows Server environments using Zabbix and CMDB tools; investigate CPU, memory, disk, process, service and availability alerts.</li>
+                <li>Support MS SQL Server 2019 and business-application dependencies, including service checks, capacity monitoring, connectivity verification and backup coordination.</li>
+                <li>Execute and validate backups for critical workloads; support restore readiness, data integrity and business continuity.</li>
+                <li>Coordinate CCTV/NVR and door access issues, including device troubleshooting, storage considerations and vendor/site follow-up.</li>
+                <li>Maintain asset records and technical documentation; support audit evidence, quotation comparison and replacement planning.</li>
+              </ul>
+            </div>
           </article>
           <article class="role reveal">
             <div class="role-dot">02</div><div class="role-date">Feb 2023 — Dec 2023</div>
-            <div class="role-body"><h3>Wintel Support Engineer</h3><div class="company">Mesiniaga Alliances Sdn Bhd • Johor Bahru</div><p>Provided Windows infrastructure support including server administration, troubleshooting, health monitoring and VMware / Hyper-V support for enterprise environments.</p></div>
+            <div class="role-body"><h3>Wintel Support Engineer</h3><div class="company">Mesiniaga Alliances Sdn Bhd • Johor Bahru</div>
+              <ul>
+                <li>Managed on-site data-centre and server-room infrastructure including servers, UPS systems, rack equipment, environmental monitoring and cabling coordination.</li>
+                <li>Implemented proactive monitoring through PRTG and Zabbix and supported VMware/Hyper-V platforms, incident recovery and capacity/resource optimization.</li>
+                <li>Performed Veeam backup, restore and disaster-recovery testing; coordinated maintenance vendors and operational stakeholders.</li>
+              </ul>
+            </div>
           </article>
           <article class="role reveal">
             <div class="role-dot">03</div><div class="role-date">Jun 2022 — Jan 2023</div>
-            <div class="role-body"><h3>IT Engineer</h3><div class="company">EDMI Electronics Sdn Bhd • Senai, Johor</div><p>Supported manufacturing IT operations covering Active Directory, Windows Server maintenance, user support, infrastructure security and backup improvement initiatives.</p></div>
+            <div class="role-body"><h3>IT Engineer</h3><div class="company">EDMI Electronics Sdn Bhd • Senai, Johor</div>
+              <ul>
+                <li>Administered Active Directory, user access controls, Windows Server maintenance and infrastructure security policies.</li>
+                <li>Provided Level 2/3 support for enterprise users, hardware/software issues and server-related incidents.</li>
+                <li>Improved backup operations by replacing legacy tape with disk-based backup solutions.</li>
+              </ul>
+            </div>
           </article>
           <article class="role reveal">
             <div class="role-dot">04</div><div class="role-date">Oct 2019 — Jun 2022</div>
-            <div class="role-body"><h3>IT Officer</h3><div class="company">ATA Industrial (M) Sdn Bhd • Tampoi, Johor</div><p>Handled daily IT operations including endpoints, printers, Wi-Fi, print servers, ticketing, access, asset tracking and recurring-issue analysis.</p></div>
+            <div class="role-body"><h3>IT Officer</h3><div class="company">ATA Industrial (M) Sdn Bhd • Tampoi, Johor</div>
+              <ul>
+                <li>Supported daily IT operations including PCs, printers, Wi-Fi, print servers, endpoint systems, ticketing, user access and recurring-issue root cause analysis.</li>
+                <li>Maintained asset tracking and IT documentation and coordinated support activities across users, systems and vendors.</li>
+              </ul>
+            </div>
           </article>
           <article class="role reveal">
             <div class="role-dot">05</div><div class="role-date">Oct 2018 — Oct 2019</div>
-            <div class="role-body"><h3>IT Executive</h3><div class="company">Sunyu Export Sdn Bhd • Johor</div><p>Managed user support, system maintenance, NAS / file-sharing support and general infrastructure operations across business functions.</p></div>
+            <div class="role-body"><h3>IT Executive</h3><div class="company">Sunyu Export Sdn Bhd • Johor</div>
+              <ul>
+                <li>Provided end-user support and hardware/software troubleshooting; supported Windows systems, NAS storage, file sharing, backup, security and infrastructure upgrades.</li>
+              </ul>
+            </div>
           </article>
         </div>
       </div>
@@ -474,14 +527,17 @@
         </div>
         <div class="skills-grid">
           <article class="skill-card reveal"><h3>Infrastructure & Virtualization</h3><div class="skill-list"><span>Windows Server</span><span>Active Directory</span><span>VMware</span><span>Hyper-V</span><span>Sangfor HCI</span><span>Storage / Capacity</span><span>Backup / Restore</span></div></article>
-          <article class="skill-card reveal"><h3>Monitoring & Operations</h3><div class="skill-list"><span>Zabbix</span><span>PRTG</span><span>Veeam</span><span>Incident Response</span><span>Root Cause Analysis</span><span>Documentation</span><span>Business Continuity</span></div></article>
+          <article class="skill-card reveal"><h3>Monitoring & Operations</h3><div class="skill-list"><span>Zabbix</span><span>PRTG</span><span>Veeam</span><span>Incident Response</span><span>Root Cause Analysis</span><span>Documentation</span><span>Business Continuity</span><span>CMDB</span><span>GLPI</span><span>SCCM (exposure)</span></div></article>
           <article class="skill-card reveal"><h3>Automation & Scripting</h3><div class="skill-list"><span>PowerShell</span><span>Windows CLI</span><span>Linux CLI</span><span>Git</span><span>GitHub</span><span>CSV / Inventory Processing</span></div></article>
           <article class="skill-card reveal"><h3>Cloud & DevOps — Growing Hands-On</h3><div class="skill-list"><span>Docker</span><span>Terraform</span><span>Ansible</span><span>GitHub Actions</span><span>AWS</span><span>Prometheus</span><span>Grafana</span></div></article>
+          <article class="skill-card reveal"><h3>Network &amp; End-User Support</h3><div class="skill-list"><span>TCP/IP</span><span>LAN / WAN</span><span>Wi-Fi</span><span>VLAN</span><span>Switches / Access Points</span><span>DNS / DHCP</span><span>PC / Laptop</span><span>Printers</span><span>Windows OS</span><span>Microsoft 365</span></div></article>
+          <article class="skill-card reveal"><h3>Database, Security &amp; Assets</h3><div class="skill-list"><span>MS SQL Support</span><span>NAS</span><span>Data-Integrity Checks</span><span>Endpoint Security (exposure)</span><span>Access Control</span><span>CCTV / NVR</span><span>Door Access</span><span>Asset Inventory</span><span>C++ / SQL (exposure)</span></div></article>
         </div>
         <div class="certs">
           <div class="cert reveal"><small>Continuous Improvement</small><strong>Lean Six Sigma Green Belt 2026 with Certificate</strong></div>
           <div class="cert reveal"><small>Governance</small><strong>ISMS Internal Auditor Committee 2026</strong></div>
-          <div class="cert reveal"><small>2026 Learning Track</small><strong>DevOps Bootcamp</strong></div>
+          <div class="cert reveal"><small>Learning Track</small><strong>DevOps Bootcamp 2026</strong></div>
+          <div class="cert reveal"><small>AI Course</small><strong>Hand Off Your Work to Agents (Dec 2026)</strong></div>
         </div>
       </div>
     </section>
@@ -490,11 +546,13 @@
       <div class="wrap">
         <div class="section-head">
           <div><div class="kicker reveal">Education</div><h2 class="reveal">Engineering foundation.</h2></div>
-          <p class="section-intro reveal">Final year project: development of an insulin-glucose analysis tool using C++ programming.</p>
+          <p class="section-intro reveal">An electronic engineering background behind hands-on infrastructure work.</p>
         </div>
         <div class="skills-grid">
           <article class="skill-card reveal"><h3>Bachelor of Electronic Engineering (Hons)</h3><p class="section-intro">Universiti Tun Hussein Onn Malaysia • 2011 — 2016</p></article>
           <article class="skill-card reveal"><h3>Matriculation Certificate</h3><p class="section-intro">Johore Matriculation College • 2010 — 2011</p></article>
+          <article class="skill-card reveal"><h3>Final Year Project</h3><p class="section-intro">Development of Insulin-Glucose Analysis Tool Using C++ Programming</p></article>
+          <article class="skill-card reveal"><h3>Languages</h3><p class="section-intro">Bahasa Malaysia • English</p></article>
         </div>
       </div>
     </section>
